@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KernelSU</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        }
+
+        body {
+            background: #f5f5f5;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .phone-screen {
+            width: 100%;
+            max-width: 400px;
+            background: #000;
+            border-radius: 40px;
+            padding: 20px;
+            box-shadow: 0 0 30px rgba(0,0,0,0.3);
+        }
+
+        .app-page {
+            background: #fff;
+            border-radius: 30px;
+            padding: 25px 20px;
+            min-height: 600px;
+            position: relative;
+        }
+
+        /* 顶部状态栏 */
+        .status-bar {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            color: #666;
+            margin-bottom: 15px;
+        }
+
+        /* 标题栏 */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .header h1 {
+            font-size: 22px;
+            font-weight: 600;
+            color: #000;
+        }
+
+        .header-icons {
+            display: flex;
+            gap: 20px;
+        }
+
+        .icon {
+            font-size: 20px;
+            color: #333;
+        }
+
+        /* 提示条 */
+        .alert-box {
+            border-radius: 12px;
+            padding: 15px 18px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .alert-warning {
+            background: #fef3e2;
+            color: #b06100;
+        }
+
+        .alert-info {
+            background: #e9e9eb;
+            color: #666668;
+        }
+
+        .alert-icon {
+            font-size: 18px;
+            font-weight: bold;
+            line-height: 1.4;
+        }
+
+        .alert-text h3 {
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .alert-text p {
+            font-size: 13px;
+            opacity: 0.85;
+        }
+
+        /* 信息卡片 */
+        .info-card {
+            background: #f7f7f7;
+            border-radius: 12px;
+            padding: 18px;
+            margin-top: 16px;
+        }
+
+        .info-row {
+            margin-bottom: 14px;
+        }
+
+        .info-row:last-child {
+            margin-bottom: 0;
+        }
+
+        .info-label {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 4px;
+        }
+
+        .info-value {
+            font-size: 14px;
+            color: #111;
+            font-family: "SF Mono", Consolas, monospace;
+            line-height: 1.5;
+            word-break: break-all;
+        }
+
+        /* 底部导航 */
+        .bottom-nav {
+            position: absolute;
+            bottom: 20px;
+            left: 0;
+            right: 0;
+            display: flex;
+            justify-content: center;
+            padding-top: 10px;
+        }
+
+        .home-icon {
+            width: 40px;
+            height: 40px;
+            background: #e5e5e7;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="phone-screen">
+    <div class="app-page">
+        <!-- 状态栏 -->
+        <div class="status-bar">
+            <span>15:56</span>
+            <span>📶 🔋</span>
+        </div>
+
+        <!-- 标题栏 -->
+        <div class="header">
+            <h1>KernelSU</h1>
+            <div class="header-icons">
+                <span class="icon">↻</span>
+                <span class="icon">⚙</span>
+            </div>
+        </div>
+
+        <!-- 不支持提示 -->
+        <div class="alert-box alert-warning">
+            <span class="alert-icon">⊘</span>
+            <div class="alert-text">
+                <h3>不支持</h3>
+                <p>KernelSU 现在只支持 GKI 内核</p>
+            </div>
+        </div>
+
+        <!-- 版本升级提示 -->
+        <div class="alert-box alert-info">
+            <span class="alert-icon"></span>
+            <div class="alert-text">
+                <p>发现新版本：32680，点击升级。</p>
+            </div>
+        </div>
+
+        <!-- 信息卡片 -->
+        <div class="info-card">
+            <div class="info-row">
+                <div class="info-label">内核版本</div>
+                <div class="info-value">4.14.117-perf-g288905b</div>
+            </div>
+            <div class="info-row">
+                <div class="info-label">管理器版本</div>
+                <div class="info-value">v1.0.3-47-gfcfe0385 (12065)</div>
+            </div>
+            <div class="info-row">
+                <div class="info-label">系统指纹</div>
+                <div class="info-value">xiaomi/violet/violet:10/QKQ1.190915.002/V12.5.4.0.QFHCNXM:user/release-keys</div>
+            </div>
+            <div class="info-row">
+                <div class="info-label">SELinux 状态</div>
+                <div class="info-value">强制执行</div>
+            </div>
+        </div>
+
+        <!-- 底部主页按钮 -->
+        <div class="bottom-nav">
+            <div class="home-icon">⌂</div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
